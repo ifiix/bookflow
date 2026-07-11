@@ -1,31 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BookFlow</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookFlow</title>
 
-  <script>
-    window.location.replace(
-      "https://script.google.com/macros/s/AKfycbz6yzUCwq62Ol4aDv3ptJDG_JRSG7xf4R_rlZTYXuCWET3aM_nRhiCQlT_J7wSS6ZGH/exec"
-    );
-  </script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-  <style>
-    body{
-      margin:0;
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      font-family:Arial,sans-serif;
-      background:#0f172a;
-      color:#fff;
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Inter,Arial,sans-serif;
+    background:#0f172a;
+}
+
+#loader{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#020617,#0f172a,#1d4ed8);
+    z-index:9999;
+    transition:.4s;
+}
+
+#loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.card{
+    width:360px;
+    max-width:90%;
+    padding:35px;
+    border-radius:24px;
+    text-align:center;
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    font-weight:700;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.loader{
+    width:45px;
+    height:45px;
+    margin:auto;
+    border:4px solid rgba(255,255,255,.25);
+    border-top:4px solid #fff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
     }
-  </style>
+}
+
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+</style>
 </head>
 
 <body>
-  Redirecting to BookFlow...
+
+<div id="loader">
+    <div class="card">
+        <div class="logo">B</div>
+        <h1>BookFlow</h1>
+        <p>Loading your workspace...</p>
+        <div class="loader"></div>
+    </div>
+</div>
+
+<iframe
+    id="app"
+    src="https://script.google.com/macros/s/AKfycbz6yzUCwq62Ol4aDv3ptJDG_JRSG7xf4R_rlZTYXuCWET3aM_nRhiCQlT_J7wSS6ZGH/exec"
+    allow="fullscreen"
+    loading="eager">
+</iframe>
+
+<script>
+const iframe = document.getElementById("app");
+const loader = document.getElementById("loader");
+
+iframe.onload = () => {
+    loader.classList.add("hide");
+};
+
+// Fallback
+setTimeout(()=>{
+    loader.classList.add("hide");
+},7000);
+</script>
+
 </body>
 </html>
